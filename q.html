@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة قرآن | Mahmoud Abdelaziz Edition</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="body">
+
+    <nav>
+        <a href="#" class="logo">قرآن</a>
+        <div class="nav-left">
+            <div class="dev-badge">OWNER: MAHMOUD</div>
+            <button class="mode-toggle" onclick="toggleMode()" id="modeBtn"><i class="fas fa-sun"></i></button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>قُرآن</h1>
+        <p>المنصة العالمية للمطور مَحْمُود عَبْدِالْعَزِيز</p>
+    </section>
+
+    <div class="audio-bar">
+        <select id="sSelect">
+            <option value="https://server8.mp3quran.net/afs/001.mp3">سورة الفاتحة - العفاسي</option>
+            <option value="https://server11.mp3quran.net/yasser/018.mp3">سورة الكهف - الدوسري</option>
+            <option value="https://server10.mp3quran.net/minsh/055.mp3">سورة الرحمن - المنشاوي</option>
+        </select>
+        <button class="play-btn" id="pBtn"><i class="fas fa-play"></i> استماع</button>
+        <audio id="mAudio"></audio>
+    </div>
+
+    <div class="grid">
+        <div class="card" onclick="openMe('quran')"><i class="fas fa-book-quran"></i><h3>المصحف</h3><p>تصفح داخلي سريع</p></div>
+        <div class="card" onclick="openMe('azkar')"><i class="fas fa-hands-praying"></i><h3>الأذكار</h3><p>حصن المسلم كاملاً</p></div>
+        <div class="card" onclick="openMe('qibla')"><i class="fas fa-compass"></i><h3>القبلة</h3><p>تحديد دقيق للاتجاه</p></div>
+        <div class="card" onclick="openMe('live')"><i class="fas fa-video"></i><h3>بث مكة</h3><p>مشاهدة مباشرة 24س</p></div>
+    </div>
+
+    <div class="tasbeeh" onclick="doT()"><small>سبح</small><span id="tc">0</span></div>
+
+    <div class="overlay" id="ovl">
+        <div class="overlay-header">
+            <div class="nav-controls">
+                <button onclick="navMe(1)" class="nav-btn"><i class="fas fa-chevron-right"></i> السابق</button>
+                <button onclick="navMe(-1)" class="nav-btn">التالي <i class="fas fa-chevron-left"></i></button>
+            </div>
+            <h2 id="ot" style="color: var(--gold); font-size: 1.1rem; font-family: 'Amiri';">تحميل...</h2>
+            <div class="close-btn" onclick="closeMe()">&times;</div>
+        </div>
+        <iframe id="ifr" src=""></iframe>
+    </div>
+
+    <footer>
+        <p>حقوق الملكية الفكرية والبرمجية محفوظة &copy; 2026</p>
+        <div class="owner-text">MAHMOUD ABDELAZIZ</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
